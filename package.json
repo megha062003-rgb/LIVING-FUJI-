@@ -1,0 +1,19 @@
+{
+  "name": "living-fuji",
+  "productName": "Living Fuji",
+  "version": "1.0.0",
+  "description": "Interactive live wallpaper",
+  "author": "Living Fuji",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "devDependencies": { "electron": "latest", "electron-builder": "latest" },
+  "build": {
+    "appId": "art.livingfuji.wallpaper",
+    "files": ["main.js", "scene.html", "icon.png", "helpers/**"],
+    "asarUnpack": ["helpers/**"],
+    "icon": "icon.png",
+    "win": { "target": "portable" },
+    "portable": { "artifactName": "Living-Fuji-Windows.exe" },
+    "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "identity": "-", "hardenedRuntime": false, "artifactName": "Living-Fuji-Mac.dmg", "extendInfo": { "LSUIElement": true } }
+  }
+}
